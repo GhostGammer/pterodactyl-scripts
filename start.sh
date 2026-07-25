@@ -153,7 +153,9 @@ prepare_vm_files() {
   fi
 
   if [ ! -s "$image_path" ]; then
-    echo "ERROR: No Windows disk or installation ISO was found."
+    RED='\033[38;2;212;89;89m'
+    RESET='\033[0m'
+    printf "${RED}ERROR: No Windows disk or installation ISO was found.${RESET}\n"
     echo "Upload one of these files in the Pterodactyl file manager:"
     echo "  home/container/windows11.qcow2"
     echo "  home/container/windows11.iso"
